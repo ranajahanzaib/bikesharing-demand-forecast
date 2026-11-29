@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b1118" />
+    <meta name="description" content="A research workbench for bike-share demand forecasting results." />
+    <title>Bikesharing Demand Forecast · Research workbench</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+
+  <body>
+    <div class="shell">
+      <aside class="sidebar" aria-label="Primary navigation">
+        <a class="brand" href="#overview" aria-label="Bikesharing Demand Forecast home">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40">
+              <path
+                d="M9 25.5a7 7 0 1 0 14 0a7 7 0 1 0-14 0Zm16 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0ZM16 25.5l7-14h5l-3 6h6M18 12h7m-9 13.5h9l4-8" />
+              <path d="M4 5h9" />
+            </svg></span>
+          <span class="brand-copy"><strong>BIKESHARE</strong><span>DEMAND FORECAST</span></span>
+        </a>
+        <div class="workspace-label">RESEARCH WORKSPACE</div>
+        <nav class="nav-list">
+          <a class="nav-item active" href="#overview"><span class="nav-icon">◫</span> Overview <span
+              class="nav-current">●</span></a>
+          <a class="nav-item" href="#evaluation"><span class="nav-icon">⌁</span> Backtesting</a>
+          <a class="nav-item" href="#forecasts"><span class="nav-icon">↗</span> Forecast runs</a>
+          <a class="nav-item" href="#models"><span class="nav-icon">▥</span> Model comparison</a>
+          <div class="nav-divider"></div>
+          <span class="nav-caption">DATA & METHODS</span>
+          <a class="nav-item" href="../../docs/datasets.md"><span class="nav-icon">◉</span> Data sources <span
+              class="external">↗</span></a>
+          <a class="nav-item" href="../../docs/temporal-validation.md"><span class="nav-icon">◷</span> Methodology <span
+              class="external">↗</span></a>
+        </nav>
+        <div class="sidebar-foot"><span class="status-dot"></span><span>Local research mode</span><span
+            class="lock">⌑</span></div>
+      </aside>
+
+      <main class="main" id="overview">
+        <header class="topbar">
+          <div class="breadcrumbs">WORKSPACE <span>/</span> <b>OVERVIEW</b></div>
+          <div class="top-actions"><span id="run-count" class="run-count">NO RUNS LOADED</span><button id="load-run"
+              class="button button-primary"><span>＋</span> Import results</button><input id="file-input" type="file"
+              accept="application/json,.json" multiple hidden aria-label="Import forecast or backtest JSON artifacts" />
+          </div>
+        </header>
+
+        <div class="content">
+          <section class="intro">
+            <div>
+              <div class="eyebrow"><span class="pulse"></span> FORECAST INTELLIGENCE <span class="eyebrow-sep">/</span>
+                BIXI MONTRÉAL</div>
+              <h1>Demand overview<span class="title-period">.</span></h1>
+              <p class="subtitle">A clear view of what your models know, where they struggle, and how far ahead the
+                signal holds.</p>
+            </div>
+            <div class="date-chip"><span class="calendar">▦</span>
+              <div><small>ARTIFACT WORKSPACE</small><strong id="as-of">No evaluation loaded</strong></div><span
+                class="chevron">⌄</span>
+            </div>
+          </section>
+
+          <section class="callout" aria-label="Data status">
+            <div class="callout-icon">i</div>
+            <div><strong id="status-title">Ready for your first evaluation</strong>
+              <p id="status-copy">Import a backtest JSON artifact to explore measured results. No sample metrics or
+                forecasts are preloaded.</p>
+            </div><a href="../../docs/getting-started.md">Run a backtest <span>↗</span></a>
+          </section>
+
+          <section class="metric-grid" aria-label="Evaluation summary metrics">
+            <article class="metric-card">
+              <div class="metric-label">MEAN ABSOLUTE ERROR <span class="info"
+                  title="Average absolute difference between predicted and observed departures">i</span></div>
+              <div class="metric-value" id="metric-mae">—</div>
+              <div class="metric-foot"><span class="metric-context" id="metric-n">Awaiting evaluation</span><span
+                  class="metric-symbol">±</span></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-label">ROOT MEAN SQUARED ERROR <span class="info"
+                  title="Penalizes larger forecast errors more heavily">i</span></div>
+              <div class="metric-value" id="metric-rmse">—</div>
+              <div class="metric-foot"><span class="metric-context">Error magnitude · target units</span><span
+                  class="metric-symbol">⌁</span></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-label">WEIGHTED ABSOLUTE PERCENT ERROR <span class="info"
+                  title="Total absolute error divided by total observed demand">i</span></div>
+              <div class="metric-value" id="metric-wape">—</div>
+              <div class="metric-foot"><span class="metric-context">Volume-weighted · cohort</span><span
+                  class="metric-symbol">％</span></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-label">SEASONAL BASELINE SKILL <span class="info"
+                  title="No comparator loaded. Skill is not inferred from another model.">i</span></div>
+              <div class="metric-value muted-value" id="metric-skill">—</div>
+              <div class="metric-foot"><span class="metric-context">Requires a matched comparator</span><span
+                  class="metric-symbol">⌖</span></div>
+            </article>
+          </section>
+
+          <section class="chart-grid" id="evaluation">
+            <article class="panel forecast-panel">
+              <div class="panel-head">
+                <div>
+                  <div class="panel-kicker">ROLLING-ORIGIN EVALUATION</div>
+                  <h2>Observed vs. predicted</h2>
+                  <p class="panel-sub" id="chart-subtitle">Import an evaluation to plot validation folds in
+                    chronological order.</p>
+                </div>
+                <div class="chart-controls"><label class="sr-only" for="series-select">Evaluation location and
+                    target</label><select id="series-select" disabled>
+                    <option>No evaluation loaded</option>
+                  </select>
+                  <div class="legend" id="chart-legend"><span><i class="legend-line actual"></i>Observed</span><span><i
+                        class="legend-line predicted"></i>Predicted</span></div>
+                </div>
+              </div>
+              <div class="chart-wrap" id="backtest-chart" role="img"
+                aria-label="Backtest actual and predicted values chart">
+                <div class="chart-empty"><span class="empty-glyph">⌁</span><strong>No evaluation data</strong><span>Your
+                    measured fold predictions will appear here.</span></div>
+              </div>
+              <div class="chart-axis-caption"><span>VALIDATION OBSERVATIONS · CHRONOLOGICAL</span><span
+                  id="chart-unit">TARGET VALUE / INTERVAL</span></div>
+            </article>
+            <article class="panel model-panel" id="models">
+              <div class="panel-head">
+                <div>
+                  <div class="panel-kicker">MODEL PERFORMANCE</div>
+                  <h2>Compare evaluations</h2>
+                  <p class="panel-sub">Only directly loaded runs are compared.</p>
+                </div><span class="live-label"><i></i> COMPUTED</span>
+              </div>
+              <div id="model-list" class="model-list">
+                <div class="list-empty">Import multiple backtest files to compare models.</div>
+              </div>
+              <div class="model-note"><span>ⓘ</span>
+                <p>Metrics are comparable only when target, resolution, horizon, dataset, and evaluation rows match.</p>
+              </div>
+            </article>
+          </section>
+
+          <section class="bottom-grid">
+            <article class="panel fold-panel">
+              <div class="panel-head">
+                <div>
+                  <div class="panel-kicker">VALIDATION DESIGN</div>
+                  <h2>Fold timeline</h2>
+                  <p class="panel-sub">Training windows expand; validation windows remain forward in time.</p>
+                </div><span class="badge">CHRONOLOGICAL</span>
+              </div>
+              <div id="fold-timeline" class="fold-timeline">
+                <div class="timeline-empty">Fold boundaries will appear with a backtest artifact.</div>
+              </div>
+              <div class="timeline-key"><span><i class="key-train"></i> Training window</span><span><i
+                    class="key-valid"></i> Validation</span><span><i class="key-origin"></i> Forecast origin</span>
+              </div>
+            </article>
+            <article class="panel run-panel" id="forecasts">
+              <div class="panel-head">
+                <div>
+                  <div class="panel-kicker">ARTIFACT INSPECTOR</div>
+                  <h2>Loaded results</h2>
+                  <p class="panel-sub">Source files remain on your device.</p>
+                </div><button class="text-button" id="clear-runs">Clear all</button>
+              </div>
+              <div id="run-list" class="run-list">
+                <div class="list-empty">No local artifacts loaded.</div>
+              </div>
+            </article>
+          </section>
+
+          <section class="panel forecast-table-panel">
+            <div class="panel-head">
+              <div>
+                <div class="panel-kicker">LATEST FORECAST ARTIFACT</div>
+                <h2>Forecast points</h2>
+                <p class="panel-sub">Point estimates only. These baselines do not provide calibrated intervals.</p>
+              </div><button id="export-csv" class="button button-secondary" disabled>↓ Export CSV</button>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>LOCATION</th>
+                    <th>TARGET</th>
+                    <th>ORIGIN</th>
+                    <th>FORECAST FOR</th>
+                    <th>HORIZON</th>
+                    <th class="right">POINT PREDICTION</th>
+                  </tr>
+                </thead>
+                <tbody id="forecast-rows">
+                  <tr>
+                    <td colspan="6" class="table-empty">No forecast points loaded. Import a forecast JSON artifact.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <footer><span>BIKESHARING DEMAND FORECAST <i>·</i> RESEARCH WORKBENCH</span><span>Recorded trips represent
+              fulfilled demand. Missing supply can constrain observations. <a href="../../docs/limitations.md">Read
+                limitations ↗</a></span></footer>
+        </div>
+      </main>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+
+</html>
