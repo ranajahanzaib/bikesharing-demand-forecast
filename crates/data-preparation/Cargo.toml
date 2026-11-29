@@ -1,0 +1,15 @@
+[package]
+name = "data-preparation"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+chrono = "0.4.45"
+chrono-tz = "0.10.4"
+polars = { version = "0.55.2", default-features = false, features = ["lazy", "csv", "parquet"] }
+serde = "1.0.229"
+serde_json = "1.0.154"
+sha2 = "0.11.2"
+
+[dev-dependencies]
+tempfile = "3.27.0"
