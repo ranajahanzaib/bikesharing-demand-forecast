@@ -6,28 +6,36 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
-  build:
+  engine:
     runs-on: ubuntu-latest
-
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
-          node-version: 20
-
-      # Uncomment and adjust the steps below to match your project's setup
-
-      # - name: Install dependencies
-      #   run: npm ci
-
-      # - name: Lint
-      #   run: npm run lint
-
-      # - name: Run tests
-      #   run: npm test
-
-      # - name: Build
-      #   run: npm run build
+          go-version: "1.27.x"
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Install Python package and dependencies
+        run: python -m pip install -e .
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: "pnpm"
+      - name: Install stable Rust toolchain
+        run: rustup toolchain install stable --profile minimal --component clippy --component rustfmt
+      - name: Install frontend dependencies and build Next.js platform
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm --filter bikesharing-demand-forecast-web build
+      - name: Compile Python and check syntax
+        run: make lint
+      - name: Run forecasting engine tests
+        run: make test
