@@ -1,0 +1,40 @@
+{
+  "schema_hash": "5ed2da7606ad566670e0217262a8548cbbfed0c06dd158ea82ae66ddf3a17cd5",
+  "target_timestamp": "2024-07-01T17:30:00Z",
+  "timezone": "America/Montreal",
+  "temporal_resolution": "1h",
+  "history_start": 0,
+  "history_length": 200,
+  "station_metadata": {
+    "latitude": 45.5,
+    "longitude": -73.6,
+    "capacity": 20
+  },
+  "holiday_dates": ["2024-07-01"],
+  "expected": {
+    "calendar.hour": 13,
+    "calendar.day_of_week": 0,
+    "calendar.day_of_month": 1,
+    "calendar.month": 7,
+    "calendar.quarter": 3,
+    "calendar.is_weekend": false,
+    "calendar.hour_sin": -0.38268343236508967,
+    "calendar.hour_cos": -0.9238795325112868,
+    "calendar.weekday_sin": 0.48371888710523975,
+    "calendar.weekday_cos": 0.8752234219087537,
+    "calendar.is_public_holiday": true,
+    "demand.lag_1": 199,
+    "demand.lag_24": 176,
+    "demand.lag_168": 32,
+    "demand.rolling_mean_24": 187.5,
+    "demand.rolling_median_24": 187.5,
+    "demand.rolling_std_24": 6.922186552431729,
+    "demand.rolling_min_24": 176,
+    "demand.rolling_max_24": 199,
+    "demand.ewm_mean_24": 189.18973215763992,
+    "demand.trend_24": 24,
+    "station.latitude": 45.5,
+    "station.longitude": -73.6,
+    "station.capacity": 20
+  }
+}

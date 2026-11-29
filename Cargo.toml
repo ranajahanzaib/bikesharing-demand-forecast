@@ -1,0 +1,3 @@
+[workspace]
+members = ["crates/data-preparation", "crates/feature-engine", "crates/model-runtime"]
+resolver = "3"
