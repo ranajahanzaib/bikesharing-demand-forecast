@@ -1,46 +1,30 @@
-## Contributing
+# Contributing
 
-We welcome contributions of all kinds to improve this project! Here's how you can get involved:
+Bug reports, documentation improvements, and code contributions are welcome. Before proposing a substantial change, open an issue to discuss its scope.
 
-1. **Fork the Repository**: Start by forking the repository to your GitHub account.
+## Development setup
 
-2. **Clone Your Fork**: Clone the forked repository to your local machine:
+Clone the repository and install the Python package in a virtual environment:
 
-   ```bash
-   git clone <repo_url>
-   cd repo_dir
-   ```
+```bash
+git clone https://github.com/ranajahanzaib/bikesharing-demand-forecast.git
+cd bikesharing-demand-forecast
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -e .
+```
 
-3. **Create a Branch**: Create a new branch for your feature or bug fix:
+Go 1.26 or newer and Node.js 24 are needed for the complete local check suite. Run `make check` before opening a pull request. The suite includes Python tests, Go tests and vetting, Go formatting, and JavaScript syntax validation.
 
-   ```bash
-   git checkout -b feature-name
-   ```
+## Contribution guidelines
 
-4. **Make Changes**: Make your changes to the codebase. Be sure to follow existing code style and conventions.
+- Keep forecasting evaluation chronological; do not shuffle time-series observations.
+- Do not add fabricated datasets, metrics, or model claims.
+- Preserve source attribution and document any data-license requirements.
+- Add or update tests when behavior changes, and update relevant documentation.
+- Keep generated datasets, credentials, and machine-specific files out of commits.
+- Describe the change, its validation, and any remaining limitations in the pull request.
 
-5. **Commit Changes**: Commit your changes with a clear and descriptive message:
+## Reporting issues
 
-   ```bash
-   git commit -m "Add detailed description of the changes"
-   ```
-
-6. **Push Changes**: Push your changes to your fork:
-
-   ```bash
-   git push origin feature-name
-   ```
-
-7. **Submit a Pull Request**: Open a pull request from your branch to the main repository's branch. Include a detailed description of your changes and the problem they solve.
-
-8. **Review and Feedback**: Participate in the review process. Make any requested changes, and your contribution will be merged!
-
-### Guidelines
-
-- Ensure your code follows the existing style and conventions.
-- Include tests for any new functionality or bug fixes.
-- Write clear, concise commit messages and pull request descriptions.
-
-### Issues
-
-Feel free to report bugs or suggest enhancements by creating an issue. Be sure to include detailed information about the problem and, if possible, steps to reproduce it.
+Use the repository's issue templates for bug reports and feature proposals. For security issues, follow the private process in [SECURITY.md](.github/SECURITY.md) instead of opening a public issue.
