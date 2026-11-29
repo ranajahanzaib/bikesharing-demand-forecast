@@ -1,0 +1,9 @@
+# Hierarchical forecasting
+
+`forecast-hierarchy` and `backtest-hierarchy` support two point forecast methods. Bottom-up forecasts each station, then sums station forecasts into districts and the city. Top-down forecasts the city and allocates it to stations by their observed demand shares over a configurable trailing training window (`--allocation-window`), then sums stations into districts. The share window is recomputed using only data before each backtest origin. If every active station has zero demand in the allocation window, top-down uses equal shares and marks that fallback in each station point. It rejects signed `net_flow` targets because their proportions are undefined.
+
+All hierarchy commands use a station membership CSV with `station_id,district_id,valid_from,valid_to`; dates use `YYYY-MM-DD`, `valid_from` is inclusive, and `valid_to` is exclusive. Blank dates mean an open boundary. Overlapping membership periods are rejected.
+
+All station series in a run must have the same target, temporal resolution, timezone, forecast origin, and target timestamps. Every station needs a mapping at each forecast target date, interpreted in the demand series' IANA timezone. This prevents combining forecasts from different origins and allows station relocations to update district assignment over time.
+
+Artifacts contain station, district, and city results, plus source and mapping hashes. Coherence is guaranteed for point forecasts and both methods' backtest folds by construction: each district is the sum of its assigned station predictions, and city is the sum of district predictions. District evaluation samples can vary when effective membership changes, so compare models only when their evaluated timestamps match. Forecast reconciliation and calibrated uncertainty are not implemented. Do not derive aggregate prediction intervals by summing station intervals.

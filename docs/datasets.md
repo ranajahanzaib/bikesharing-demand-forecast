@@ -1,0 +1,11 @@
+# Datasets and attribution
+
+## BIXI Montréal trip history
+
+The initial intended source is the [BIXI Montréal open-data portal](https://bixi.com/en/open-data), which lists downloadable trip-history archives by year and links to station-status/GBFS data. The [Open Government Canada catalogue entry](https://open.canada.ca/data/en/dataset/e7cd6412-a544-48cf-8e56-7bc1502716de) describes the trip-history dataset and attributes intellectual-property rights to BIXI Montréal, with attribution required under its stated Creative Commons Attribution terms.
+
+This repository contains no downloaded trips. The Go ingestion CLI can extract a ZIP to a new directory after validating member paths and sizes; it writes a manifest with the source archive hash and per-file hashes. Availability, fields, station identifier meaning, encoding, and license should be rechecked for the chosen file and year. Do not assume that real-time station status is a historical availability archive. Trip departures record fulfilled trips, not unmet demand.
+
+## Weather
+
+The Go ingestion CLI can download one month of hourly observations by ECCC historical-download station number (`ingestion weather-hourly -station-id ... -year ... -month ... -output ...`). It stores the source CSV immutably with a checksum manifest. `bikeshare-forecast normalize-weather raw.csv weather.csv quality.json --station-id 5415 --utc-offset -05:00` normalizes an ECCC export into canonical hourly weather observations. Since ECCC timestamps are local standard time (LST), supply the fixed UTC offset for the source period; do not use a DST-aware Montréal offset. The parser preserves ECCC flags, blanks, station metadata, and source-local timestamps, and reports rejected rows and missing numeric measurements. It does not yet provide automated station selection, a demand/weather join, or weather features. Environment and Climate Change Canada historical hourly observations are not equivalent to forecasts that would have been available at a historical forecast origin. Any future weather-aware evaluation must use archived weather forecasts or explicitly label observed-future weather as an oracle experiment. Retain ECCC attribution with derived data and reports.
